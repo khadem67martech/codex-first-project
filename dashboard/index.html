@@ -11,7 +11,7 @@
   <body>
     <div id="root"></div>
     <script>
-      const chunks = ["/assets/app-0.txt","/assets/app-1.txt","/assets/app-2.txt","/assets/app-3.txt","/assets/app-4.txt"];
+      const chunks = ["/assets/app-0.txt","/assets/app-1.txt","/assets/app-2.txt","/assets/app-3.txt","/assets/app-4.txt","/assets/app-5.txt","/assets/app-6.txt","/assets/app-7.txt","/assets/app-8.txt","/assets/app-9.txt","/assets/app-10.txt","/assets/app-11.txt","/assets/app-12.txt","/assets/app-13.txt","/assets/app-14.txt","/assets/app-15.txt","/assets/app-16.txt","/assets/app-17.txt","/assets/app-18.txt","/assets/app-19.txt","/assets/app-20.txt","/assets/app-21.txt","/assets/app-22.txt","/assets/app-23.txt","/assets/app-24.txt","/assets/app-25.txt","/assets/app-26.txt"];
       Promise.all(chunks.map((url) => fetch(url).then((response) => {
         if (!response.ok) throw new Error(`Failed to load ${url}`);
         return response.text();
