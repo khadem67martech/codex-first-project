@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f3f7f9" />
+    <meta name="description" content="BimeBazar app acquisition and performance dashboard" />
+    <title>BimeBazar App Performance</title>
+    <link rel="stylesheet" href="/assets/app.css" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      const chunks = ["/assets/app-0.txt","/assets/app-1.txt","/assets/app-2.txt","/assets/app-3.txt","/assets/app-4.txt"];
+      Promise.all(chunks.map((url) => fetch(url).then((response) => {
+        if (!response.ok) throw new Error(`Failed to load ${url}`);
+        return response.text();
+      }))).then(async (parts) => {
+        const binary = atob(parts.join(""));
+        const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
+        const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+        const javascript = await new Response(stream).text();
+        const script = document.createElement("script");
+        script.type = "module";
+        script.src = URL.createObjectURL(new Blob([javascript], { type: "text/javascript" }));
+        document.body.appendChild(script);
+      }).catch((error) => {
+        document.getElementById("root").textContent = "Dashboard failed to load.";
+        console.error(error);
+      });
+    </script>
+  </body>
+</html>
